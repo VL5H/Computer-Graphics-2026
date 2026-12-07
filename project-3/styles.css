@@ -1,0 +1,189 @@
+body {
+      margin: 0;
+      overflow: hidden;
+      background: #050510;
+      color: white;
+      font-family: Arial, sans-serif;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#info {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#graphics-menu {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#graphics-level {
+    margin-top: 6px;
+    width: 100%;
+}
+canvas {
+    touch-action: none; /* let pointer drags orbit the camera on touch screens */
+}
+
+#error {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(560px, 90%);
+    height: fit-content;
+    padding: 16px;
+    background: #5a1d1d;
+    border: 1px solid #c44;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, monospace;
+}
+
+#error[hidden] {
+    display: none;
+}
+
+/* level 2 controls panel (right side, under the level menu) */
+#controls {
+    position: fixed;
+    top: 84px;
+    right: 12px;
+    width: 200px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#controls label {
+    display: block;
+    margin-top: 10px;
+}
+
+#controls label:first-child {
+    margin-top: 0;
+}
+
+#controls select,
+#controls input[type="range"] {
+    width: 100%;
+    margin-top: 4px;
+}
+
+#controls .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* model selector at the bottom of the info box (every level) */
+#model-select {
+    margin-top: 6px;
+    width: 100%;
+}
+
+/* level 3: the right-hand panels stacked in one column under the level menu */
+#panel-column {
+    position: fixed;
+    top: 84px;
+    right: 12px;
+    width: 228px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#panel-column #controls {
+    position: static;
+    width: auto;
+}
+
+#shader-options {
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#shader-options .panel-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#shader-options label {
+    display: block;
+    margin-top: 10px;
+}
+
+#shader-options select,
+#shader-options input[type="range"],
+#shader-options input[type="color"] {
+    width: 100%;
+    margin-top: 4px;
+}
+
+#shader-options input[type="color"] {
+    height: 26px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+#shader-options label.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#shader-options .shader-params[hidden] {
+    display: none;
+}
+
+#shader-options .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* level 4: mouse chaos status, bottom center */
+#chaos-status {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 280px;
+    padding: 8px 14px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    pointer-events: none; /* never blocks the canvas under it */
+}
+
+#chaos-last {
+    color: #ffcf7a;
+}

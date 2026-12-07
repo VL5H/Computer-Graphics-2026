@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Graphics Project 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lib/gl-matrix-min.js"></script>
+  <script type="module" src="script2.js"></script>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <!-- info box -->
+  <div id="info">
+    <b>Project 3: Graphics-BLINK</b>
+    <p></p>
+    <b>Level 2:</b> <br>
+    The selected model with three types of lights (phong): directional, point, and spot.<br>
+    Use the panel on the right to change the texture,<br>light intensity and shininess.
+    <p></p>
+    <b>Lights:</b><br>
+    1 Key: Directional light (warm, from directly above)<br>
+    2 Key: Point light (warm, circles the model)<br>
+    3 Key: Spot light (warm cone from above-front)<br>
+    <p></p>
+    <b>Camera Controls:</b><br>
+    Click and Drag: Orbit<br>
+    Shift/Right-Drag: Pan<br>
+    Scroll Wheel: Zoom<br>
+    R Key: Reset<br>
+    <p></p>
+    <!-- model selector: read by setupModelSelect() in the level's script -->
+    <label for="model-select"><b>Model</b></label><br>
+    <select id="model-select">
+      <option value="teapot" selected>Teapot</option>
+      <option value="spot">Spot the Cow</option>
+    </select>
+  </div>
+
+  <!-- level 2 controls: read by setupControls() in script2.js -->
+  <div id="controls">
+    <label for="texture-select"><b>Texture</b></label>
+    <select id="texture-select">
+      <option value="magma" selected>Magma</option>
+      <option value="bricks">Bricks</option>
+      <option value="water">Water</option>
+      <option value="stone">Stone</option>
+      <option value="lightning">Lightning</option>
+      <option value="spot">Spot (cow)</option>
+    </select>
+
+    <label for="light-intensity"><b>Light Intensity</b> <span id="light-intensity-value">1.0x</span></label>
+    <input type="range" id="light-intensity" min="1" max="3" step="0.1" value="1">
+
+    <label for="shininess"><b>Shininess</b> <span id="shininess-value">1.0x</span></label>
+    <input type="range" id="shininess" min="1" max="10" step="0.1" value="1">
+
+    <div class="hint">Lights start off: press 1, 2, 3 to turn them on.</div>
+  </div>
+
+  <!-- error box: showError() in gl_helpers.js writes load/shader errors here -->
+  <div id="error" hidden></div>
+
+  <!-- level selection menu -->
+  <div id="graphics-menu">
+    <label for="graphics-level"><b>Select Level</b></label><br>
+    <select id="graphics-level">
+      <option value="0">Level 0</option>
+      <option value="1">Level 1</option>
+      <option value="2" selected>Level 2</option>
+      <option value="3">Level 3</option>
+      <option value="4">Level 4</option>
+    </select>
+  </div>
+
+  <!-- listener script for level selection menu -->
+  <script>
+    const graphicsLevel = document.getElementById("graphics-level");
+    const currentLevel = graphicsLevel.value;
+    const levelPages = {"0": "index.html", "1": "level1.html", "2": "level2.html", "3": "level3.html", "4": "level4.html"};
+
+    graphicsLevel.addEventListener("change", () => {
+      if (graphicsLevel.value !== currentLevel && graphicsLevel.value in levelPages) {
+        window.open(levelPages[graphicsLevel.value], "_blank");
+      }
+      graphicsLevel.value = currentLevel;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Graphics Project 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- gl-matrix is a classic script: it creates the global `glMatrix` before any module runs.
+       script0.js is an ES module and imports gl_helpers.js, shaders.js and obj-loader.js itself. -->
+  <script src="lib/gl-matrix-min.js"></script>
+  <script type="module" src="script0.js"></script>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <!-- info box -->
+  <div id="info">
+    <b>Project 3: Graphics-BLINK</b>
+    <p></p>
+    <b>Level 0:</b> <br>
+    A single object with one texture and no lighting.
+    <p></p>
+    <b>Camera Controls:</b><br>
+    Click and Drag: Orbit<br>
+    Shift/Right-Drag: Pan<br>
+    Scroll Wheel: Zoom<br>
+    R Key: Reset<br>
+    <p></p>
+    <!-- model selector: read by setupModelSelect() in the level's script -->
+    <label for="model-select"><b>Model</b></label><br>
+    <select id="model-select">
+      <option value="teapot" selected>Teapot</option>
+      <option value="spot">Spot the Cow</option>
+    </select>
+  </div>
+
+  <!-- error box: showError() in gl_helpers.js writes load/shader errors here -->
+  <div id="error" hidden></div>
+
+  <!-- level selection menu -->
+  <div id="graphics-menu">
+    <label for="graphics-level"><b>Select Level</b></label><br>
+    <select id="graphics-level">
+      <option value="0" selected>Level 0</option>
+      <option value="1">Level 1</option>
+      <option value="2">Level 2</option>
+      <option value="3">Level 3</option>
+      <option value="4">Level 4</option>
+    </select>
+  </div>
+
+  <!-- listener script for level selection menu -->
+  <script>
+    const graphicsLevel = document.getElementById("graphics-level");
+    const currentLevel = graphicsLevel.value;
+    const levelPages = {"0": "index.html", "1": "level1.html", "2": "level2.html", "3": "level3.html", "4": "level4.html"};
+
+    graphicsLevel.addEventListener("change", () => {
+      if (graphicsLevel.value !== currentLevel && graphicsLevel.value in levelPages) {
+        window.open(levelPages[graphicsLevel.value], "_blank");
+      }
+      graphicsLevel.value = currentLevel;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Graphics Project 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lib/gl-matrix-min.js"></script>
+  <script type="module" src="script4.js"></script>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <!-- info box -->
+  <div id="info">
+    <b>Project 3: Graphics-BLINK</b>
+    <p></p>
+    <b>Level 4:</b> <br>
+    Click and drag the model! Every 50 pixels of dragging<br>changes one random setting (never the same one twice in a row).<br>
+    Stop dragging to freeze the current look.
+    <p></p>
+    <b>Lights:</b><br>
+    1 Key: Directional light (warm, from directly above)<br>
+    2 Key: Point light (warm, circles the model)<br>
+    3 Key: Spot light (warm cone from above-front)<br>
+    <p></p>
+    <b>Camera Controls:</b><br>
+    Click and Drag: Orbit<br>
+    Shift/Right-Drag: Pan<br>
+    Scroll Wheel: Zoom<br>
+    R Key: Reset<br>
+    <p></p>
+    <!-- model selector: read by setupModelSelect() in the level's script -->
+    <label for="model-select"><b>Model</b></label><br>
+    <select id="model-select">
+      <option value="teapot" selected>Teapot</option>
+      <option value="spot">Spot the Cow</option>
+    </select>
+  </div>
+
+  <!-- right-hand panels, stacked: read by setupControls() in script4.js.
+       Mouse movement also changes them at random (see changeRandomSetting()). -->
+  <div id="panel-column">
+  <div id="controls">
+    <label for="texture-select"><b>Texture</b></label>
+    <select id="texture-select">
+      <option value="magma" selected>Magma</option>
+      <option value="bricks">Bricks</option>
+      <option value="water">Water</option>
+      <option value="stone">Stone</option>
+      <option value="lightning">Lightning</option>
+      <option value="spot">Spot (cow)</option>
+    </select>
+
+    <label for="light-intensity"><b>Light Intensity</b> <span id="light-intensity-value">1.0×</span></label>
+    <input type="range" id="light-intensity" min="1" max="3" step="0.1" value="1">
+
+    <label for="shininess"><b>Shininess</b> <span id="shininess-value">1.0×</span></label>
+    <input type="range" id="shininess" min="1" max="10" step="0.1" value="1">
+
+    <div class="hint">Lights start off: press 1, 2, 3 to turn them on.</div>
+  </div>
+
+  <!-- shader options: picking a shader swaps the program used to draw -->
+  <div id="shader-options">
+    <div class="panel-title"><b>Shader Options</b></div>
+
+    <label for="shader-select"><b>Shader</b></label>
+    <select id="shader-select">
+      <option value="standard" selected>Standard (Phong)</option>
+      <option value="raytrace">Ray Traced Mirror</option>
+      <option value="vertex">Nearest Vertex</option>
+    </select>
+
+    <!-- each block is shown only while its shader is picked -->
+    <div class="shader-params" data-shader="standard">
+      <div class="hint">Phong lighting from Levels 1 and 2. Lights: keys 1, 2, 3.</div>
+    </div>
+
+    <div class="shader-params" data-shader="raytrace" hidden>
+      <label for="mirror"><b>Mirror</b> <span id="mirror-value">60%</span></label>
+      <input type="range" id="mirror" min="0" max="1" step="0.05" value="0.6">
+      <div class="hint">Traces a reflection ray from every pixel into a checkerboard ground and sky.
+        Lit by the point light (key 2).</div>
+    </div>
+
+    <div class="shader-params" data-shader="vertex" hidden>
+      <label for="split-select"><b>Vertex Groups</b></label>
+      <select id="split-select">
+        <option value="alternate" selected>Alternating index</option>
+        <option value="random">Random</option>
+        <option value="halves">Left / right halves</option>
+      </select>
+
+      <label for="group-a-color"><b>Group A Light</b> (from the left)</label>
+      <input type="color" id="group-a-color" value="#ff8c33">
+
+      <label for="group-b-color"><b>Group B Light</b> (from the right)</label>
+      <input type="color" id="group-b-color" value="#3399ff">
+
+      <label class="check"><input type="checkbox" id="show-outlines"> Cell outlines</label>
+      <div class="hint">Each fragment takes the color of its nearest vertex. Each vertex is lit
+        only by its group's light (keys 1, 2, 3 have no effect here).</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- mouse chaos status: updated by changeRandomSetting() in script4.js -->
+  <div id="chaos-status">
+    <b>Mouse Chaos</b> &middot; changes: <span id="chaos-count">0</span><br>
+    <span id="chaos-last">Click and drag the model to start changing settings.</span>
+  </div>
+
+  <!-- error box: showError() in gl_helpers.js writes load/shader errors here -->
+  <div id="error" hidden></div>
+
+  <!-- level selection menu -->
+  <div id="graphics-menu">
+    <label for="graphics-level"><b>Select Level</b></label><br>
+    <select id="graphics-level">
+      <option value="0">Level 0</option>
+      <option value="1">Level 1</option>
+      <option value="2">Level 2</option>
+      <option value="3">Level 3</option>
+      <option value="4" selected>Level 4</option>
+    </select>
+  </div>
+
+  <!-- listener script for level selection menu -->
+  <script>
+    const graphicsLevel = document.getElementById("graphics-level");
+    const currentLevel = graphicsLevel.value;
+    const levelPages = {"0": "index.html", "1": "level1.html", "2": "level2.html", "3": "level3.html", "4": "level4.html"};
+
+    graphicsLevel.addEventListener("change", () => {
+      if (graphicsLevel.value !== currentLevel && graphicsLevel.value in levelPages) {
+        window.open(levelPages[graphicsLevel.value], "_blank");
+      }
+      graphicsLevel.value = currentLevel;
+    });
+  </script>
+
+</body>
+</html>
