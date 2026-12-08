@@ -226,7 +226,7 @@ In the future I plan to add more complex features such as the following:
 
 ## Demo Video
 
-[Link to Demo Video](project-3/Project_3_Demo_Video_12_7_2026.mp4)
+[Link to Demo Video](Project_3_Demo_Video_12_7_2026.mp4)
 
 **Note: You will most likely need to download the demo video as the file is too large for GitHub to display.**
 
